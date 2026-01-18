@@ -1,35 +1,76 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import BlogList from './components/BlogList';
+import BlogDetail from './components/BlogDetail';
+import CreateBlogForm from './components/CreateBlogForm';
+import Footer from './components/Footer';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedBlogId, setSelectedBlogId] = useState<string | null>(null);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+
+  const scrollToArticles = () => {
+    document.getElementById('articles-section')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="min-h-screen bg-gray-50">
+      <Header 
+        
+        
+      />
+      <Hero 
+        onExploreClick={scrollToArticles}
+        onWriteClick={() => setShowCreateForm(true)}
+      />
+
+      <main id="articles-section" className="max-w-7xl mx-auto px-4 py-12">
+        <div className="
+    grid 
+    grid-cols-1 
+    min-[600px]:grid-cols-2 
+    min-[900px]:grid-cols-12 
+    gap-8
+  ">
+          {/* Blog List */}
+          <div className="
+      min-[600px]:col-span-1
+      min-[900px]:col-span-4
+      max-h-[500px] 
+      overflow-y-auto
+    ">
+            <BlogList
+              selectedBlogId={selectedBlogId}
+              onBlogSelect={setSelectedBlogId}
+            />
+          </div>
+
+          {/* Blog Detail */}
+          <div className="
+      min-[600px]:col-span-1
+      min-[900px]:col-span-8
+    ">
+            <BlogDetail blogId={selectedBlogId} />
+          </div>
+        </div>
+      </main>
+
+
+      <Footer />
+
+      {showCreateForm && (
+        <CreateBlogForm onClose={() => setShowCreateForm(false)} />
+      )}
+
+      <button
+        onClick={() => setShowCreateForm(true)}
+        className="fixed bottom-6 right-6 bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg"
+      >
+        +
+      </button>
+    </div>
+  );
 }
 
-export default App
+export default App;
